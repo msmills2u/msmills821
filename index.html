@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Momentum 2027 — The Living Vision Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF8F5;
+      --cream-card: #FFFFFF;
+      --cream-soft: #F3EFEA;
+      --burgundy: #6D213C;
+      --burgundy-dark: #52172C;
+      --gold: #D4AF37;
+      --gold-soft: #F6EED3;
+      --gold-glow: rgba(212, 175, 55, 0.35);
+      --ink: #2B2420;
+      --muted: #6E6259;
+      --border: #E6DFD6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #6D213C 0%, #4E1429 100%);
+      color: #FAF8F5;
+      padding: 36px 24px 48px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      color: #F6EED3;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #EFE8DF;
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #2B1F06;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+    .btn-gold:hover { background: #E0BC47; }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.12);
+      color: #FAF8F5;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.22); }
+
+    .btn-burgundy {
+      background: var(--burgundy);
+      color: #fff;
+    }
+    .btn-burgundy:hover { background: var(--burgundy-dark); }
+
+    .btn-soft {
+      background: var(--cream-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .btn-soft:hover { background: #E8E0D6; }
+
+    /* Dashboard Summary Card */
+    .dashboard {
+      margin-top: -28px;
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: 0 12px 30px rgba(43, 36, 32, 0.08);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+    }
+
+    .ring-wrap svg { transform: rotate(-90deg); }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1;
+    }
+
+    .ring-sub {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 3px;
+    }
+
+    .stats-grid {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item .stat-num {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .stat-item .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hint-box {
+      background: var(--gold-soft);
+      border: 1px solid #E8D59B;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #4A3910;
+      max-width: 300px;
+    }
+
+    /* Pillar Grid */
+    .grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .card.state-draft {
+      opacity: 0.88;
+      background: #FBF9F6;
+      border-style: dashed;
+    }
+
+    .card.state-in-progress {
+      opacity: 1;
+      border-color: var(--burgundy);
+      box-shadow: 0 8px 22px rgba(109, 33, 60, 0.1);
+    }
+
+    .card.state-achieved {
+      opacity: 1;
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF0 100%);
+      box-shadow: 0 10px 28px var(--gold-glow);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pillar-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--burgundy);
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-draft { background: #EAE4DC; color: #5C5249; }
+    .pill-in-progress { background: #F5E1E8; color: var(--burgundy); }
+    .pill-achieved { background: var(--gold); color: #2B1F06; }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .milestone {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--cream-soft);
+      padding: 9px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--burgundy);
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .steps-list input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--burgundy);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .steps-list li.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Talk-Back Coach */
+    .coach-box {
+      background: #FAF6F1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .coach-reply {
+      font-size: 13px;
+      color: var(--ink);
+      font-style: italic;
+      min-height: 36px;
+    }
+
+    .coach-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .coach-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .coach-input-row input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    .coach-input-row button {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--cream-card);
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+      margin-top: 28px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 22, 18, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--cream-card);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 { font-size: 24px; color: var(--burgundy); margin-bottom: 6px; }
+    .modal p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .snapshot-pre {
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="badge">2027 Interactive Vision Board</span>
+          <h1 class="serif">Momentum 2027</h1>
+          <p class="subtitle">Pick your 2027 focus areas, check off a milestone, and watch your living vision board transform and talk back.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-gold" onclick="loadSampleBoard()">Load Sample 2027 Board</button>
+          <button class="btn-outline-light" onclick="openAddModal()">+ Add Goal Pillar</button>
+          <button class="btn-outline-light" onclick="openSnapshotModal()">Export Snapshot</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 0 20px;">
+    <!-- Central Dashboard -->
+    <section class="dashboard">
+      <div class="ring-wrap">
+        <svg width="112" height="112">
+          <circle cx="56" cy="56" r="46" stroke="#EAE4DC" stroke-width="10" fill="none"></circle>
+          <circle id="progressRing" cx="56" cy="56" r="46" stroke="#6D213C" stroke-width="10" fill="none"
+                  stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03"
+                  style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;"></circle>
+        </svg>
+        <div class="ring-label">
+          <span id="ringPercent" class="ring-pct">0%</span>
+          <span class="ring-sub">Complete</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div id="statPillars" class="stat-num">0</div>
+          <div class="stat-lbl">Goal Pillars</div>
+        </div>
+        <div class="stat-item">
+          <div id="statAchieved" class="stat-num">0</div>
+          <div class="stat-lbl">Achieved</div>
+        </div>
+        <div class="stat-item">
+          <div id="statStreak" class="stat-num">0</div>
+          <div class="stat-lbl">Actions Done</div>
+        </div>
+      </div>
+
+      <div class="hint-box">
+        <strong>How to use this board:</strong> Click <em>I did this today</em> on any card—or check off its action steps—to watch the card shift from <strong>Draft</strong> to <strong>In Progress</strong> to <strong>Achieved</strong>.
+      </div>
+    </section>
+
+    <!-- Board Container -->
+    <section id="boardContainer"></section>
+  </main>
+
+  <footer>
+    Built for the Handshake AI Skills Studio X OpenAI 2027 Vision Board Challenge &bull; Progress saves automatically in your browser.
+  </footer>
+
+  <!-- Add Goal Pillar Modal -->
+  <div id="addModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('addModal')">
+    <div class="modal">
+      <h2 class="serif">Add a 2027 Goal Pillar</h2>
+      <p>Type one clear goal. Your board will build a 30-day starter milestone and three action steps.</p>
+      <div class="field">
+        <label for="newPillar">Life Area</label>
+        <select id="newPillar">
+          <option value="Healthy Body">Healthy Body</option>
+          <option value="Financial Stability">Financial Stability</option>
+          <option value="Career & Leadership">Career & Leadership</option>
+          <option value="Peaceful Home">Peaceful Home</option>
+          <option value="Thriving Business">Thriving Business</option>
+          <option value="Joy & Experiences">Joy & Experiences</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="newTitle">Your 2027 Goal</label>
+        <input id="newTitle" type="text" placeholder="e.g., Walk 30 minutes four days a week" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-soft" onclick="closeModal('addModal')">Cancel</button>
+        <button class="btn-burgundy" onclick="addCustomGoal()">Build Pillar Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Snapshot Modal -->
+  <div id="snapshotModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('snapshotModal')">
+    <div class="modal">
+      <h2 class="serif">2027 Snapshot</h2>
+      <p>Copy or print your updated board and next 7 days of action steps.</p>
+      <pre id="snapshotText" class="snapshot-pre"></pre>
+      <div class="modal-actions">
+        <button class="btn-soft" onclick="closeModal('snapshotModal')">Close</button>
+        <button class="btn-soft" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn-burgundy" onclick="copySnapshot()">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'momentum_2027_board_v1';
+
+    const SAMPLE_GOALS = [
+      {
+        id: 'g1',
+        pillar: 'Healthy Body',
+        title: 'Stronger Daily Energy & Walking Routine',
+        milestone: '30-Day Starter: Walk 25 minutes four mornings a week.',
+        steps: [
+          { text: 'Set walking shoes by the front door tonight', done: true },
+          { text: 'Complete 3 brisk walks this week', done: false },
+          { text: 'Hit a consistent 10am–6pm meal window 5 days straight', done: false }
+        ],
+        coach: 'Great start! Knock out one more morning walk to lock in your momentum.'
+      },
+      {
+        id: 'g2',
+        pillar: 'Financial Stability',
+        title: 'Build a $3,000 Emergency Buffer',
+        milestone: '30-Day Starter: Automate one weekly transfer into savings.',
+        steps: [
+          { text: 'Review last 30 days of subscriptions and cut one', done: false },
+          { text: 'Turn on automatic $50 Friday transfer', done: false },
+          { text: 'Track weekly spending in one simple sheet', done: false }
+        ],
+        coach: 'Start small today: cancel one unused bill and move that cash into savings.'
+      },
+      {
+        id: 'g3',
+        pillar: 'Career & Leadership',
+        title: 'Level Up Compliance & Data Skills',
+        milestone: '30-Day Starter: Complete one focused study block 3 times a week.',
+        steps: [
+          { text: 'Block 45 minutes on the calendar for Tue/Thu/Sat', done: true },
+          { text: 'Finish one SQL or security practice lab', done: true },
+          { text: 'Publish one short portfolio summary note', done: true }
+        ],
+        coach: 'Pillar achieved! You turned study intent into a finished portfolio win.'
+      },
+      {
+        id: 'g4',
+        pillar: 'Peaceful Home',
+        title: 'Calm, Clutter-Free Living Space',
+        milestone: '30-Day Starter: Reset one room each weekend for 20 minutes.',
+        steps: [
+          { text: 'Clear entryway counter and mail basket', done: true },
+          { text: 'Donate one bag of unused items', done: false },
+          { text: 'Create a 5-minute evening kitchen reset habit', done: false }
+        ],
+        coach: 'Momentum is rolling. Bag up three unused items today to keep it easy.'
+      },
+      {
+        id: 'g5',
+        pillar: 'Thriving Business',
+        title: 'Launch One Simple Digital Offer',
+        milestone: '30-Day Starter: Outline the offer and share with 5 people.',
+        steps: [
+          { text: 'Write a 3-sentence promise of what it solves', done: false },
+          { text: 'Build a clean one-page checkout or waitlist', done: false },
+          { text: 'Ask 3 trusted peers for honest feedback', done: false }
+        ],
+        coach: 'Draft mode is fine. Write one plain sentence describing who this helps most.'
+      },
+      {
+        id: 'g6',
+        pillar: 'Joy & Experiences',
+        title: 'Plan One Restorative 2027 Getaway',
+        milestone: '30-Day Starter: Pick a date window and start a trip fund.',
+        steps: [
+          { text: 'Choose two target months on the 2027 calendar', done: false },
+          { text: 'Save a quick shortlist of 3 destinations', done: false },
+          { text: 'Set a monthly trip savings target', done: false }
+        ],
+        coach: 'Give yourself something real to look forward to—pick two open months first.'
+      }
+    ];
+
+    let goals = loadFromStorage();
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SAMPLE_GOALS));
+    }
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(goals));
+    }
+
+    function getGoalState(goal) {
+      const doneCount = goal.steps.filter(s => s.done).length;
+      if (doneCount === 0) return 'draft';
+      if (doneCount >= goal.steps.length) return 'achieved';
+      return 'in-progress';
+    }
+
+    function loadSampleBoard() {
+      goals = JSON.parse(JSON.stringify(SAMPLE_GOALS));
+      saveToStorage();
+      render();
+    }
+
+    function toggleStep(goalId, stepIdx) {
+      const g = goals.find(item => item.id === goalId);
+      if (!g) return;
+      g.steps[stepIdx].done = !g.steps[stepIdx].done;
+      const state = getGoalState(g);
+      if (state === 'achieved') {
+        g.coach = 'Milestone complete! Your card lit up gold. Ready to pick your next stretch goal?';
+      } else if (g.steps[stepIdx].done) {
+        g.coach = 'Checked off. One step closer—keep the streak alive tomorrow.';
+      }
+      saveToStorage();
+      render();
+    }
+
+    function quickCheckIn(goalId, type) {
+      const g = goals.find(item => item.id === goalId);
+      if (!g) return;
+
+      if (type === 'did-it') {
+        const nextIdx = g.steps.findIndex(s => !s.done);
+        if (nextIdx !== -1) {
+          g.steps[nextIdx].done = true;
+          g.coach = getGoalState(g) === 'achieved'
+            ? 'All steps complete! This pillar is now Achieved.'
+            : `Nice work! Checked off "${g.steps[nextIdx].text}". Keep that pace.`;
+        } else {
+          g.coach = 'Every step on this card is already done. Add a new pillar when ready.';
+        }
+      } else if (type === 'stuck') {
+        g.coach = 'Shrink the task in half: spend just 10 minutes on the smallest open step today.';
+      } else if (type === 'adjust') {
+        g.milestone = 'Adjusted 30-Day Starter: Focus on one tiny repeatable win twice this week.';
+        g.coach = 'Goal adjusted to protect your momentum. Consistency beats intensity.';
+      }
+
+      saveToStorage();
+      render();
+    }
+
+    function sendCustomCoach(goalId) {
+      const input = document.getElementById(`coach-input-${goalId}`);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const g = goals.find(item => item.id === goalId);
+      const lower = text.toLowerCase();
+
+      if (lower.includes('done') || lower.includes('finish') || lower.includes('did')) {
+        quickCheckIn(goalId, 'did-it');
+        return;
+      } else if (lower.includes('tired') || lower.includes('busy') || lower.includes('hard') || lower.includes('stuck')) {
+        g.coach = `You said "${text}." Cut today's target down to 5 minutes so the habit stays alive.`;
+      } else {
+        g.coach = `Noted: "${text}." Turn that into one scheduled block on your calendar for tomorrow.`;
+      }
+
+      input.value = '';
+      saveToStorage();
+      render();
+    }
+
+    function openAddModal() {
+      document.getElementById('addModal').classList.add('open');
+      document.getElementById('newTitle').focus();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function addCustomGoal() {
+      const pillar = document.getElementById('newPillar').value;
+      const title = document.getElementById('newTitle').value.trim();
+      if (!title) return;
+
+      goals.unshift({
+        id: 'g-' + Date.now(),
+        pillar,
+        title,
+        milestone: `30-Day Starter: Take 3 small weekly actions toward "${title}".`,
+        steps: [
+          { text: 'Write down your first 15-minute starter step', done: false },
+          { text: 'Block time for it on this week’s calendar', done: false },
+          { text: 'Check back in and log your first win', done: false }
+        ],
+        coach: 'New pillar added in Draft state. Check off your first step to light it up.'
+      });
+
+      document.getElementById('newTitle').value = '';
+      saveToStorage();
+      closeModal('addModal');
+      render();
+    }
+
+    function buildSnapshotText() {
+      const totalSteps = goals.reduce((sum, g) => sum + g.steps.length, 0);
+      const doneSteps = goals.reduce((sum, g) => sum + g.steps.filter(s => s.done).length, 0);
+      const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+
+      let lines = [
+        `MOMENTUM 2027 — LIVING VISION BOARD SNAPSHOT`,
+        `Overall Progress: ${pct}% (${doneSteps}/${totalSteps} actions complete)`,
+        `--------------------------------------------------`
+      ];
+
+      goals.forEach(g => {
+        const state = getGoalState(g).toUpperCase().replace('-', ' ');
+        lines.push(`\n[${state}] ${g.pillar}: ${g.title}`);
+        lines.push(`  Milestone: ${g.milestone}`);
+        g.steps.forEach(s => {
+          lines.push(`  ${s.done ? '[x]' : '[ ]'} ${s.text}`);
+        });
+      });
+
+      return lines.join('\n');
+    }
+
+    function openSnapshotModal() {
+      document.getElementById('snapshotText').textContent = buildSnapshotText();
+      document.getElementById('snapshotModal').classList.add('open');
+    }
+
+    function copySnapshot() {
+      const text = buildSnapshotText();
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Snapshot copied! Paste it into your notes or contest description.');
+      });
+    }
+
+    function render() {
+      const totalSteps = goals.reduce((sum, g) => sum + g.steps.length, 0);
+      const doneSteps = goals.reduce((sum, g) => sum + g.steps.filter(s => s.done).length, 0);
+      const achievedCount = goals.filter(g => getGoalState(g) === 'achieved').length;
+      const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+
+      // Update Progress Ring
+      const circumference = 289.03;
+      const offset = circumference - (pct / 100) * circumference;
+      const ring = document.getElementById('progressRing');
+      ring.style.strokeDashoffset = offset;
+      ring.style.stroke = pct === 100 ? '#D4AF37' : '#6D213C';
+      document.getElementById('ringPercent').textContent = `${pct}%`;
+
+      // Update Stats
+      document.getElementById('statPillars').textContent = goals.length;
+      document.getElementById('statAchieved').textContent = achievedCount;
+      document.getElementById('statStreak').textContent = doneSteps;
+
+      const container = document.getElementById('boardContainer');
+      if (!goals.length) {
+        container.innerHTML = `<div class="empty-state"><h3>No pillars yet</h3><p>Click "Load Sample 2027 Board" or "+ Add Goal Pillar" to start.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="grid">` + goals.map(g => {
+        const state = getGoalState(g);
+        const stateLabel = state === 'achieved' ? 'Achieved' : state === 'in-progress' ? 'In Progress' : 'Draft';
+        const stepsHtml = g.steps.map((s, idx) => `
+          <li class="${s.done ? 'done' : ''}" onclick="toggleStep('${g.id}', ${idx})">
+            <input type="checkbox" ${s.done ? 'checked' : ''} onclick="event.stopPropagation(); toggleStep('${g.id}', ${idx})" />
+            <span>${s.text}</span>
+          </li>
+        `).join('');
+
+        return `
+          <article class="card state-${state}">
+            <div class="card-head">
+              <div>
+                <div class="pillar-tag">${g.pillar}</div>
+                <h3 class="card-title serif">${g.title}</h3>
+              </div>
+              <span class="status-pill pill-${state}">${stateLabel}</span>
+            </div>
+
+            <div class="milestone">${g.milestone}</div>
+
+            <ul class="steps-list">${stepsHtml}</ul>
+
+            <div class="coach-box">
+              <div class="coach-reply">“${g.coach}”</div>
+              <div class="coach-actions">
+                <button class="btn-soft" onclick="quickCheckIn('${g.id}', 'did-it')">I did this today</button>
+                <button class="btn-soft" onclick="quickCheckIn('${g.id}', 'stuck')">I'm stuck</button>
+                <button class="btn-soft" onclick="quickCheckIn('${g.id}', 'adjust')">Adjust my goal</button>
+              </div>
+              <div class="coach-input-row">
+                <input id="coach-input-${g.id}" type="text" placeholder="Tell your coach how today went..."
+                       onkeydown="if(event.key==='Enter') sendCustomCoach('${g.id}')" />
+                <button class="btn-burgundy" onclick="sendCustomCoach('${g.id}')">Send</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
